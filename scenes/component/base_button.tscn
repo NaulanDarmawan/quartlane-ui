@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1dlsap0lkgqh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1xet"]
+bg_color = Color(1, 0.6039216, 0.5254902, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3na4m"]
+bg_color = Color(0.27705935, 0.82219166, 0.774943, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sadek"]
+bg_color = Color(0.96698457, 0.53769994, 0.96967334, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o1xet"]
+
+[node name="BaseButton" type="Button"]
+custom_minimum_size = Vector2(298, 98)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_o1xet")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3na4m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sadek")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o1xet")
+text = "Profile"

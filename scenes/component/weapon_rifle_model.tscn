@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://oyl02iwibvuv"]
+
+[ext_resource type="PackedScene" uid="uid://dbtyaeapnle1r" path="res://assets/models/weapon_rifle.glb" id="1_fp6do"]
+[ext_resource type="Script" uid="uid://dg3ymmr4k1nc6" path="res://scripts/ui/3d_mainmenu_rotate.gd" id="2_xou3d"]
+
+[node name="weapon_rifle2" instance=ExtResource("1_fp6do")]
+
+[node name="weapon_rifle" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
+script = ExtResource("2_xou3d")

@@ -1,0 +1,138 @@
+[gd_scene load_steps=7 format=3 uid="uid://b3x25oo3dbafq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6matk"]
+content_margin_left = 10.0
+content_margin_top = 59.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3awd"]
+bg_color = Color(0.2686836, 0.6776827, 0.6260238, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y04pt"]
+bg_color = Color(0.70182794, 0.58097434, 0.37005088, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_viu1c"]
+bg_color = Color(1, 0.6039216, 0.5254902, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yumv5"]
+bg_color = Color(0.96698457, 0.53769994, 0.96967334, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvpul"]
+bg_color = Color(0.27705935, 0.82219166, 0.774943, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="ProfileContent" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProfileBackground" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6matk")
+
+[node name="Profile" type="VBoxContainer" parent="HBoxContainer/ProfileBackground"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/ProfileBackground/Profile"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a3awd")
+
+[node name="PlayerName" type="Label" parent="HBoxContainer/ProfileBackground/Profile"]
+layout_mode = 2
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 28
+text = "Player#123456"
+horizontal_alignment = 1
+
+[node name="ContentBackground" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_y04pt")
+
+[node name="TabContainer" type="TabContainer" parent="HBoxContainer/ContentBackground"]
+layout_mode = 2
+theme_override_constants/side_margin = 15
+theme_override_constants/tab_separation = 10
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 36
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_viu1c")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_yumv5")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_jvpul")
+current_tab = 0
+
+[node name="Kartu" type="PanelContainer" parent="HBoxContainer/ContentBackground/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/ContentBackground/TabContainer/Kartu"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(1, 0.38053605, 0.9730652, 1)
+
+[node name="High Score" type="PanelContainer" parent="HBoxContainer/ContentBackground/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/ContentBackground/TabContainer/High Score"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(0.28022465, 0.7303345, 0.94707245, 1)
+
+[node name="Tutorial" type="PanelContainer" parent="HBoxContainer/ContentBackground/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/ContentBackground/TabContainer/Tutorial"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(0.5620135, 0.6574499, 1, 1)

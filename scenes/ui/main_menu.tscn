@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3 uid="uid://do5gq70cv5s7c"]
+
+[ext_resource type="Texture2D" uid="uid://cl4xacde2dmq3" path="res://assets/ui_sprites/MainMenu_bg.jpg" id="1_fe2o3"]
+[ext_resource type="PackedScene" uid="uid://b1dlsap0lkgqh" path="res://scenes/component/base_button.tscn" id="1_sl1te"]
+[ext_resource type="Script" uid="uid://dgsju2frae6xj" path="res://scripts/ui/main_menu.gd" id="1_x2yvf"]
+[ext_resource type="PackedScene" uid="uid://dd8k1cdv56jis" path="res://scenes/component/energy_widget.tscn" id="3_1g8jr"]
+[ext_resource type="PackedScene" uid="uid://oyl02iwibvuv" path="res://scenes/component/weapon_rifle_model.tscn" id="4_m1kxf"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x2yvf")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fe2o3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="LayoutCanvas" type="Control" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -173.0
+offset_right = 304.0
+offset_bottom = 161.0
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="ProfileButton" parent="MarginContainer/LayoutCanvas/VBoxContainer" instance=ExtResource("1_sl1te")]
+layout_mode = 2
+
+[node name="ShopButton" parent="MarginContainer/LayoutCanvas/VBoxContainer" instance=ExtResource("1_sl1te")]
+layout_mode = 2
+text = "Shop"
+
+[node name="RewardButton" parent="MarginContainer/LayoutCanvas/VBoxContainer" instance=ExtResource("1_sl1te")]
+layout_mode = 2
+text = "Reward"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+offset_left = 952.0
+offset_top = 500.0
+offset_right = 1250.0
+offset_bottom = 598.0
+theme_override_constants/separation = 20
+
+[node name="GoButton" parent="MarginContainer/LayoutCanvas/VBoxContainer2" instance=ExtResource("1_sl1te")]
+layout_mode = 2
+text = "Go !"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+offset_left = 350.0
+offset_right = 651.0
+offset_bottom = 119.0
+theme_override_constants/separation = 20
+
+[node name="EnergyWidget" parent="MarginContainer/LayoutCanvas/VBoxContainer3" instance=ExtResource("3_1g8jr")]
+layout_mode = 2
+
+[node name="Center3DContainer" type="SubViewportContainer" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -175.0
+offset_right = 200.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/LayoutCanvas/Center3DContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(400, 400)
+render_target_update_mode = 4
+
+[node name="World3D" type="Node3D" parent="MarginContainer/LayoutCanvas/Center3DContainer/SubViewport"]
+
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/LayoutCanvas/Center3DContainer/SubViewport/World3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6338396)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MarginContainer/LayoutCanvas/Center3DContainer/SubViewport/World3D"]
+transform = Transform3D(1, 0, 0, 0, 0.16919471, 0.98558265, 0, -0.98558265, 0.16919471, 0, 1.8321639, 3.031647)
+
+[node name="weapon_rifle2" parent="MarginContainer/LayoutCanvas/Center3DContainer/SubViewport/World3D" instance=ExtResource("4_m1kxf")]
+transform = Transform3D(0.007784125, 0, 0.9999697, 0, 1, 0, -0.9999697, 0, 0.007784125, -1.4895421, -0.24835753, 2.5525155)
+
+[connection signal="pressed" from="MarginContainer/LayoutCanvas/VBoxContainer/ProfileButton" to="." method="_on_profile_button_pressed"]

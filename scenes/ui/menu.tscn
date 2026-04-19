@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c08fgpyac3bgk"]
+
+[ext_resource type="PackedScene" uid="uid://do5gq70cv5s7c" path="res://scenes/ui/main_menu.tscn" id="1_lti8b"]
+
+[node name="Menu" type="Node"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MainMenu" parent="CanvasLayer" instance=ExtResource("1_lti8b")]

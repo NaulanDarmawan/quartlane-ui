@@ -1,0 +1,110 @@
+[gd_scene load_steps=9 format=3 uid="uid://dydyy5lhptnse"]
+
+[ext_resource type="Script" uid="uid://b88kbagvwvqwd" path="res://scripts/ui/profile_menu.gd" id="1_gd5e3"]
+[ext_resource type="Texture2D" uid="uid://dr1d7gg8dmq36" path="res://assets/ui_sprites/ProfileMenu_bg.jpg" id="2_beyb0"]
+[ext_resource type="PackedScene" uid="uid://b1dlsap0lkgqh" path="res://scenes/component/base_button.tscn" id="2_rpg5e"]
+[ext_resource type="PackedScene" uid="uid://c8yjos4mj8x6d" path="res://scenes/component/close_button.tscn" id="3_beyb0"]
+[ext_resource type="PackedScene" uid="uid://b3x25oo3dbafq" path="res://scenes/component/profile_content.tscn" id="5_rbl2e"]
+[ext_resource type="PackedScene" uid="uid://oviw2i0d3tc0" path="res://scenes/component/settings_content.tscn" id="6_fncx1"]
+[ext_resource type="PackedScene" uid="uid://n47xijt61pw1" path="res://scenes/component/credits_content.tscn" id="7_hcsrm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_beyb0"]
+bg_color = Color(0.8784314, 0.7294118, 0.99607843, 0)
+border_color = Color(0.70980394, 0.88235295, 0.54509807, 1)
+
+[node name="ProfileMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gd5e3")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_beyb0")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="LayoutCanvas" type="Control" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39607844)
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 118.0
+theme_override_constants/separation = 20
+
+[node name="CloseButton" parent="MarginContainer/LayoutCanvas/VBoxContainer2" instance=ExtResource("3_beyb0")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LayoutCanvas"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -173.0
+offset_right = 304.0
+offset_bottom = 161.0
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="ProfileButton" parent="MarginContainer/LayoutCanvas/VBoxContainer" instance=ExtResource("2_rpg5e")]
+layout_mode = 2
+
+[node name="SettingsButton" parent="MarginContainer/LayoutCanvas/VBoxContainer" instance=ExtResource("2_rpg5e")]
+layout_mode = 2
+text = "Settings"
+
+[node name="CreditsButton" parent="MarginContainer/LayoutCanvas/VBoxContainer" instance=ExtResource("2_rpg5e")]
+layout_mode = 2
+text = "Credits"
+
+[node name="MainContent" type="PanelContainer" parent="MarginContainer/LayoutCanvas"]
+custom_minimum_size = Vector2(900, 690)
+layout_mode = 0
+offset_left = 350.0
+offset_right = 1250.0
+offset_bottom = 690.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_beyb0")
+
+[node name="ProfileContent" parent="MarginContainer/LayoutCanvas/MainContent" instance=ExtResource("5_rbl2e")]
+layout_mode = 2
+
+[node name="SettingsContent" parent="MarginContainer/LayoutCanvas/MainContent" instance=ExtResource("6_fncx1")]
+layout_mode = 2
+
+[node name="CreditsContent" parent="MarginContainer/LayoutCanvas/MainContent" instance=ExtResource("7_hcsrm")]
+layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/LayoutCanvas/VBoxContainer2/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="MarginContainer/LayoutCanvas/VBoxContainer/ProfileButton" to="." method="_on_profile_button_pressed"]
+[connection signal="pressed" from="MarginContainer/LayoutCanvas/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/LayoutCanvas/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
